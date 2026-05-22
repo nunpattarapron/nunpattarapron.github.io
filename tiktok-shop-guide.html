@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เทคนิคการขายบน TikTok Shop - คู่มือฉบับสมบูรณ์</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff0050;
+            --accent: #00f2ea;
+            --dark: #0a0a0a;
+            --dark-light: #1a1a1a;
+            --text: #ffffff;
+            --text-muted: #b0b0b0;
+        }
+
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #0f0f1e 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Sticky Navigation */
+        nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 0, 80, 0.2);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 80px 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(255, 0, 80, 0.1) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(255, 0, 80, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section */
+        section {
+            padding: 60px 2rem;
+            border-bottom: 1px solid rgba(255, 0, 80, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-number {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-width: 100px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--dark-light);
+            border: 1px solid rgba(255, 0, 80, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 0, 80, 0.15);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background: rgba(255, 0, 80, 0.2);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: rgba(255, 0, 80, 0.05);
+            border-left: 2px solid rgba(255, 0, 80, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .timeline-content h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Hook Types */
+        .hook-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .hook-card {
+            background: rgba(255, 0, 80, 0.05);
+            border: 1px solid rgba(255, 0, 80, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .hook-card:hover {
+            background: rgba(255, 0, 80, 0.1);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .hook-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            cursor: default;
+        }
+
+        .hook-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            cursor: default;
+        }
+
+        /* Table */
+        .metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .metrics-table thead {
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.2), rgba(0, 242, 234, 0.2));
+        }
+
+        .metrics-table th {
+            padding: 1.2rem;
+            text-align: left;
+            color: var(--accent);
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255, 0, 80, 0.3);
+        }
+
+        .metrics-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid rgba(255, 0, 80, 0.1);
+            color: var(--text);
+        }
+
+        .metrics-table tbody tr:hover {
+            background: rgba(255, 0, 80, 0.05);
+        }
+
+        /* Tips */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tip {
+            background: linear-gradient(135deg, rgba(0, 242, 234, 0.1), rgba(255, 0, 80, 0.05));
+            border: 1px solid rgba(0, 242, 234, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: default;
+        }
+
+        .tip h4 {
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            cursor: default;
+        }
+
+        .tip p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            cursor: default;
+        }
+
+        /* Pricing Strategy */
+        .pricing-example {
+            background: rgba(255, 0, 80, 0.05);
+            border-left: 3px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .pricing-example h4 {
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .pricing-example p {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            margin-right: 1rem;
+        }
+
+        .price-new {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* External Links */
+        .external-link {
+            display: inline-block;
+            margin: 1rem 0;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, rgba(0, 242, 234, 0.15), rgba(255, 0, 80, 0.1));
+            border: 1px solid rgba(0, 242, 234, 0.4);
+            border-radius: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .external-link:hover {
+            background: linear-gradient(135deg, rgba(0, 242, 234, 0.25), rgba(255, 0, 80, 0.2));
+            border-color: var(--accent);
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(0, 242, 234, 0.2);
+        }
+
+        .learn-more {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 0, 80, 0.2);
+        }
+
+        .learn-more h5 {
+            color: var(--accent);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 50%;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 999;
+            font-weight: 700;
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(255, 0, 80, 0.3);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            border-top: 1px solid rgba(255, 0, 80, 0.2);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        footer h3 {
+            color: var(--text);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 40px 1rem;
+                margin-top: 70px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section-number {
+                font-size: 3rem;
+            }
+
+            .metrics-table {
+                font-size: 0.85rem;
+            }
+
+            .metrics-table th,
+            .metrics-table td {
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🔥 TikTok Shop Mastery</div>
+            <ul class="nav-links">
+                <li><a href="#live-commerce">Live Commerce</a></li>
+                <li><a href="#short-form">Short-form</a></li>
+                <li><a href="#pricing">ราคา</a></li>
+                <li><a href="#social-proof">Social Proof</a></li>
+                <li><a href="#affiliate">Affiliate</a></li>
+                <li><a href="#ads">Ads</a></li>
+                <li><a href="#storefront">Storefront</a></li>
+                <li><a href="#loyalty">Loyalty</a></li>
+                <li><a href="#metrics">Metrics</a></li>
+                <li><a href="#logistics">Logistics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>🚀 เทคนิคการขายบน TikTok Shop</h1>
+        <p>คู่มือฉบับสมบูรณ์เพื่อเพิ่มยอดขายบน TikTok Shop จากการทำ Live Commerce ไปจนถึงการจัดการ Customer Service</p>
+    </div>
+
+    <!-- Section 1: Live Commerce -->
+    <section id="live-commerce">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <div class="section-title">
+                    <h2>การทำ Live Commerce (ไลฟ์สด)</h2>
+                    <p>กลยุทธ์หลักในการสร้างรายได้ผ่านการไลฟ์ขายสินค้า</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📋 การเตรียมตัวก่อนไลฟ์</h3>
+                <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                    <li style="margin-bottom: 0.8rem;"><strong style="color: var(--text);">กำหนดเวลาไลฟ์สม่ำเสมอ</strong> - ทุกวันเวลา 20.00-22.00 น. เพื่อให้ผู้ติดตามรู้ตามนัด</li>
+                    <li style="margin-bottom: 0.8rem;"><strong style="color: var(--text);">โปรโมตล่วงหน้า</strong> - 1-2 ชั่วโมงก่อนไลฟ์ผ่าน FYP พูดถึงโปรโมชันพิเศษ</li>
+                    <li style="margin-bottom: 0.8rem;"><strong style="color: var(--text);">เรียงลำดับสินค้า</strong> - จากถูกไปแพง เริ่มด้วยของราคาต่ำเพื่อดึงผู้ชม</li>
+                    <li style="margin-bottom: 0.8rem;"><strong style="color: var(--text);">ทดสอบอุปกรณ์</strong> - ใช้ Ring Light หรือ Softbox ให้สินค้าดูสวยชัด</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>⏱️ โครงสร้างการไลฟ์</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot">5'</div>
+                        <div class="timeline-content">
+                            <h4>5 นาทีแรก</h4>
+                            <p>ทักทาย แนะนำตัว บอกสิ่งที่จะขายคืนนี้ สร้างบรรยากาศสนุก</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">10'</div>
+                        <div class="timeline-content">
+                            <h4>10 นาทีถัดมา</h4>
+                            <p>เริ่มขายสินค้า Hook ราคา "ราคาปกติ X แต่คืนนี้เหลือแค่ Y"</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">15'</div>
+                        <div class="timeline-content">
+                            <h4>ทุก 15 นาที</h4>
+                            <p>Flash Sale เฉพาะในไลฟ์ จำนวนจำกัด เร่งการตัดสินใจของผู้ซื้อ</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">30'</div>
+                        <div class="timeline-content">
+                            <h4>ทุก 30 นาที</h4>
+                            <p>ทบทวนสินค้าที่ขายไปแล้ว ดึงดูดผู้ที่เพิ่งเข้ามาดู</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🎯 เทคนิคดึงคนอยู่นาน</h3>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <h4>💬 ประโยคมาตรฐาน</h4>
+                        <p>"อย่าเพิ่งออก เดี๋ยวมีของแจก" หรือ "ชั่วโมงหน้ามีโปรพิเศษ"</p>
+                    </div>
+                    <div class="tip">
+                        <h4>🎮 กิจกรรมสนุก</h4>
+                        <p>ให้กดแชร์ได้สิทธิ์ลุ้นรางวัล หรือตอบคำถามรับของแจก</p>
+                    </div>
+                    <div class="tip">
+                        <h4>👥 ส่วนตัวสูง</h4>
+                        <p>ตอบคอมเมนต์ Real-time เรียกชื่อผู้ชมทำให้รู้สึกพิเศษ</p>
+                    </div>
+                    <div class="tip">
+                        <h4>⏰ Countdown Timer</h4>
+                        <p>ใช้ Countdown บนหน้าจออย่างชาญฉลาดสร้างความเร่งด่วน</p>
+                    </div>
+                </div>
+                <div class="learn-more">
+                    <h5>📚 เรียนรู้เพิ่มเติม</h5>
+                    <a href="https://seller-th.tiktok.com/university/home" target="_blank" class="external-link">🔗 TikTok Shop Academy - คู่มือการทำ Live Commerce</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Short-form Video -->
+    <section id="short-form">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <div class="section-title">
+                    <h2>การสร้างคลิป Short-form ที่ขายได้</h2>
+                    <p>สูตรทองในการสร้างวิดีโอ TikTok ที่ขายสินค้า</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🎬 สูตร Hook 3 วินาทีแรก</h3>
+                <p>3 วินาทีแรกคือทุกอย่าง - ถ้าผู้ชมไม่หยุดดู = ไม่มีโอกาสขาย</p>
+                <div class="hook-types">
+                    <div class="hook-card">
+                        <h4>📌 Hook ปัญหา</h4>
+                        <p>"ทำไมผิวถึงดูหมองทั้งที่ทาครีมทุกวัน?" → ดึงคนที่มีปัญหานี้</p>
+                    </div>
+                    <div class="hook-card">
+                        <h4>✨ Hook ผลลัพธ์</h4>
+                        <p>เปิดด้วยภาพ Before-After ทันที ไม่ต้องพูดอธิบาย</p>
+                    </div>
+                    <div class="hook-card">
+                        <h4>📊 Hook ตัวเลข</h4>
+                        <p>"3 วิธีที่คนขายของออนไลน์ใช้แล้วยอดพุ่ง 10 เท่า"</p>
+                    </div>
+                    <div class="hook-card">
+                        <h4>⚡ Hook Controversial</h4>
+                        <p>"หยุดซื้อครีมแพงถ้ายังไม่รู้เรื่องนี้"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⏯️ โครงสร้างคลิป Hook-Value-CTA</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot">0-3</div>
+                        <div class="timeline-content">
+                            <h4>0-3 วินาที: Hook</h4>
+                            <p>จับความสนใจให้รวดเร็ว ใช้ภาพสั้น หรือประโยคดึงดูดใจ</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">4-15</div>
+                        <div class="timeline-content">
+                            <h4>4-15 วินาที: ปัญหา</h4>
+                            <p>แสดงปัญหาหรือความต้องการที่ผู้ชมมี ทำให้ตัดสินใจอยากฟังต่อ</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">16-40</div>
+                        <div class="timeline-content">
+                            <h4>16-40 วินาที: Value</h4>
+                            <p>นำเสนอสินค้าเป็นคำตอบ พร้อมด้วย Proof (ภาพก่อน-หลัง, รีวิว)</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">41-55</div>
+                        <div class="timeline-content">
+                            <h4>41-55 วินาที: ราคา</h4>
+                            <p>บอกราคา + โปรโมชัน Flash Sale ทำให้อยากซื้อทันที</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">55-60</div>
+                        <div class="timeline-content">
+                            <h4>55-60 วินาที: CTA</h4>
+                            <p>"กดลิงก์ในไบโอ" หรือ "Search หาใน TikTok Shop" ชัดเจนไม่คลุมเครือ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📱 เทคนิคเพิ่ม Watch Time</h3>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <h4>✂️ ตัดต่อเร็ว</h4>
+                        <p>ไม่พูดประโยคยาว ทุก 2-3 วิมีการเปลี่ยนมุมกล้อง</p>
+                    </div>
+                    <div class="tip">
+                        <h4>📝 Text Overlay</h4>
+                        <p>ใส่ข้อความตลอดคลิปเพราะคนดูโดยไม่เปิดเสียง</p>
+                    </div>
+                    <div class="tip">
+                        <h4>🎵 Trending Sound</h4>
+                        <p>ใช้เสียงเพลง Trending เพื่อให้ Algorithm ดัน FYP</p>
+                    </div>
+                    <div class="tip">
+                        <h4>💭 ปิดท้ายด้วยคำถาม</h4>
+                        <p>"คุณเคยมีปัญหานี้ไหม?" กระตุ้น Comment และ Engagement</p>
+                    </div>
+                </div>
+                <div class="learn-more">
+                    <h5>📚 เรียนรู้เพิ่มเติม</h5>
+                    <a href="https://www.tiktok.com/creator-academy/th-TH/homepage" target="_blank" class="external-link">🔗 TikTok Creator Academy - เรียนสร้างคลิปดีๆ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Pricing Strategy -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <div class="section-title">
+                    <h2>การตั้งราคาและสร้างโปรโมชัน</h2>
+                    <p>กลยุทธ์ราคาที่ดึงดูดใจและเพิ่มยอดขาย</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💰 Anchor Pricing</h3>
+                <p>แสดงราคาเดิมที่สูงควบคู่กับราคาลด สมองผู้ซื้อจะรู้สึกว่าได้ประหยัด</p>
+                <div class="pricing-example">
+                    <p><span class="price-old">฿590</span><span class="price-new">฿290</span></p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">ผู้ซื้อรู้สึกว่าประหยัด 50% แม้ไม่เคยซื้อในราคา ฿590 มาก่อน</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📦 Bundle Pricing</h3>
+                <p>แทนจะขายชิ้นละ ฿200 ให้เสนอแพคเก็ท - เพิ่ม AOV (Average Order Value)</p>
+                <div class="pricing-example">
+                    <h4 style="color: var(--text);">ตัวอย่าง:</h4>
+                    <p>• "ซื้อ 2 เหลือ ฿350" (แทนชิ้นละ ฿200)</p>
+                    <p>• "ซื้อ 3 แถม 1"</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Flash Sale ในไลฟ์</h3>
+                <p>จำกัดสต็อกให้ชัดเจน เช่น "มีแค่ 20 ชุด ราคานี้" - ทำให้คนตัดสินใจเร็ว</p>
+            </div>
+
+            <div class="card">
+                <h3>🚚 Free Shipping Threshold</h3>
+                <p>กำหนดยอดขั้นต่ำได้ฟรีส่ง เช่น "ซื้อครบ ฿300 ฟรีส่ง" - เพิ่มการ Add to Cart ของผู้ชม</p>
+                <div class="learn-more">
+                    <h5>📚 เรียนรู้เพิ่มเติม</h5>
+                    <a href="https://seller-th.tiktok.com/university/home" target="_blank" class="external-link">🔗 TikTok Shop Academy - กลยุทธ์โปรโมชัน</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Social Proof -->
+    <section id="social-proof">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <div class="section-title">
+                    <h2>การสร้าง Social Proof และความน่าเชื่อถือ</h2>
+                    <p>สร้างความเชื่อมั่นให้ผู้ซื้อกลัว</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📸 Review และ UGC (User Generated Content)</h3>
+                <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                    <li style="margin-bottom: 0.8rem;">ขอรีวิวจากลูกค้าจริงอย่างเป็นระบบ หลังส่งของ 3-5 วัน</li>
+                    <li style="margin-bottom: 0.8rem;">เสนอส่วนลด 10% ในการสั่งซื้อครั้งต่อไป แลกกับรีวิววิดีโอ</li>
+                    <li style="margin-bottom: 0.8rem;">นำ UGC มาทำ Stitch/Duet เพื่อขยายผลและสร้างความเชื่อถือ</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📊 ตัวเลขที่พิสูจน์ได้</h3>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <h4>🛍️ ยอดขาย</h4>
+                        <p>"ขายไปแล้วกว่า 10,000 ชิ้น"</p>
+                    </div>
+                    <div class="tip">
+                        <h4>⭐ รีวิว</h4>
+                        <p>"รีวิว 4.9 ดาวจากลูกค้า 500+ คน"</p>
+                    </div>
+                    <div class="tip">
+                        <h4>🔄 Repeat Rate</h4>
+                        <p>"Reorder Rate 70%" (คนกลับมาซื้อซ้ำ)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>✨ Before & After</h3>
+                <p>สำหรับสินค้าที่เห็นผลชัด เช่น สกินแคร์, อาหารเสริม, ของแต่งบ้าน - การแสดงภาพ Before-After ที่น่าเชื่อถือดีกว่าคำโฆษณาทุกรูปแบบ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Affiliate -->
+    <section id="affiliate">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <div class="section-title">
+                    <h2>การใช้ Affiliate และ Creator Partnership</h2>
+                    <p>ขยายมือพลตามาช่วยขายสินค้าของคุณ</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💵 การตั้ง Commission ที่เหมาะสม</h3>
+                <div class="pricing-example">
+                    <h4 style="color: var(--text);">สินค้า Margin สูง</h4>
+                    <p>เช่น เสื้อผ้า, อาหารเสริม: ตั้ง Commission 20-30%</p>
+                </div>
+                <div class="pricing-example">
+                    <h4 style="color: var(--text);">สินค้า Margin ต่ำ</h4>
+                    <p>เช่น อิเล็กทรอนิกส์: ตั้ง Commission 5-10%</p>
+                </div>
+                <p style="margin-top: 1rem; color: var(--text-muted);">Commission ที่น่าดึงดูดจะทำให้ Creator เลือกโปรโมตสินค้าของคุณมากกว่าคู่แข่ง</p>
+            </div>
+
+            <div class="card">
+                <h3>🌟 การเลือก Creator ที่ใช่</h3>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <h4>👥 Micro Creator</h4>
+                        <p>10K-100K Follower มี Engagement Rate สูงกว่า และค่าใช้จ่ายต่ำกว่า Mega Influencer</p>
+                    </div>
+                    <div class="tip">
+                        <h4>📈 Engagement Rate</h4>
+                        <p>(Like+Comment+Share)/Follower ควรอยู่ที่ 3%+ ขึ้นไป</p>
+                    </div>
+                    <div class="tip">
+                        <h4>🎯 Niche Match</h4>
+                        <p>Creator สายความงามขาย Skincare ได้ดีกว่า Creator ทั่วไป</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📋 การ Brief Creator</h3>
+                <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                    <li style="margin-bottom: 0.8rem;">Key Message ที่ต้องการสื่อ</li>
+                    <li style="margin-bottom: 0.8rem;">Unique Selling Point ของสินค้า</li>
+                    <li style="margin-bottom: 0.8rem;">สิ่งที่ห้ามพูด (เช่น ห้ามเปรียบเทียบราคากับคู่แข่งโดยตรง)</li>
+                    <li style="margin-bottom: 0.8rem;">ตัวอย่างคลิปที่ชอบและไม่ชอบ</li>
+                </ul>
+                <div class="learn-more">
+                    <h5>📚 เรียนรู้เพิ่มเติม</h5>
+                    <a href="https://seller-th.tiktok.com/university/home" target="_blank" class="external-link">🔗 TikTok Shop Academy - ระบบ Affiliate สำหรับผู้ขาย</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Ads -->
+    <section id="ads">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">06</div>
+                <div class="section-title">
+                    <h2>การใช้ TikTok Ads เพื่อขยายยอด</h2>
+                    <p>ลงโฆษณาอย่างมีประสิทธิภาพบนแพลตฟอร์ม TikTok</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📺 ประเภท Ads ที่ใช้บน TikTok Shop</h3>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <h4>📰 In-Feed Ads</h4>
+                        <p>โฆษณาแทรกใน FYP ดูเหมือนคลิปปกติ เหมาะสำหรับ Awareness และดึง Traffic</p>
+                    </div>
+                    <div class="tip">
+                        <h4>✨ Spark Ads</h4>
+                        <p>โปรโมต Organic Post ที่ Perform ดีอยู่แล้ว ดีกว่าสร้างใหม่เพราะมี Social Proof</p>
+                    </div>
+                    <div class="tip">
+                        <h4>🔴 LIVE Shopping Ads</h4>
+                        <p>โฆษณาที่ดึงคนเข้ามาดูไลฟ์ โดยเฉพาะ ใช้ระหว่างไลฟ์อยู่</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🎯 การ Target ที่แม่นยำ</h3>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <h4>💭 Interest Targeting</h4>
+                        <p>เจาะกลุ่มที่สนใจ Category ที่ตรงกับสินค้า</p>
+                    </div>
+                    <div class="tip">
+                        <h4>👥 Lookalike Audience</h4>
+                        <p>Upload ข้อมูลลูกค้าเก่าให้ TikTok หาคนที่คล้ายกัน</p>
+                    </div>
+                    <div class="tip">
+                        <h4>🔄 Retargeting</h4>
+                        <p>ยิงโฆษณาซ้ำไปหาคนที่เคยดูสินค้าแต่ยังไม่ซื้อ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Storefront -->
+    <section id="storefront">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">07</div>
+                <div class="section-title">
+                    <h2>การจัดการ Storefront และ SEO บน TikTok Shop</h2>
+                    <p>ตั้งค่าร้านค้าให้เหมาะสมเพื่อการขายที่ดีที่สุด</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🏷️ ชื่อสินค้า (Product Title)</h3>
+                <p>ใส่ Keyword ที่คนค้นหา + ชื่อสินค้า + จุดเด่น</p>
+                <div class="pricing-example">
+                    <p style="color: var(--accent); font-weight: 600;">ตัวอย่าง:</p>
+                    <p>"ครีมกันแดด SPF50+ PA++++ กันน้ำ ไม่อุดตัน สำหรับผิวมัน 50ml"</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📸 รูปภาพสินค้า</h3>
+                <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                    <li style="margin-bottom: 0.8rem;"><strong style="color: var(--text);">รูปแรก</strong> - ต้องชัด พื้นหลังขาว หรือ Lifestyle Shot ที่ดูดี</li>
+                    <li style="margin-bottom: 0.8rem;"><strong style="color: var(--text);">รูปทั่วไป</strong> - แสดง Size, การใช้งานจริง, Packaging ครบ</li>
+                    <li style="margin-bottom: 0.8rem;"><strong style="color: var(--text);">รูปเซ็ต</strong> - ถ้าเป็น Set ให้แสดงทุกชิ้นในรูปเดียว</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📝 คำอธิบายสินค้า (4 ย่อหน้า)</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot">1</div>
+                        <div class="timeline-content">
+                            <h4>ย่อหน้าแรก: ปัญหา</h4>
+                            <p>ปัญหาที่สินค้าแก้ได้ เรียกความสนใจ</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">2</div>
+                        <div class="timeline-content">
+                            <h4>ย่อหน้าสอง: วิธีใช้</h4>
+                            <p>วิธีใช้ / Ingredients สำคัญ ให้รายละเอียด</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">3</div>
+                        <div class="timeline-content">
+                            <h4>ย่อหน้าสาม: เหมาะสำหรับ</h4>
+                            <p>ใครเหมาะใช้สินค้านี้ เพื่อให้ผู้ซื้อรู้ว่าตัวเองเหมาะ</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">4</div>
+                        <div class="timeline-content">
+                            <h4>ย่อหน้าสี่: Guarantee</h4>
+                            <p>Guarantee / นโยบายคืนสินค้า สร้างความมั่นใจ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="learn-more">
+                    <h5>📚 เรียนรู้เพิ่มเติม</h5>
+                    <a href="https://seller-th.tiktok.com/university/home" target="_blank" class="external-link">🔗 TikTok Shop Academy - วิธีจัดการร้านค้าให้ขายดี</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Loyalty -->
+    <section id="loyalty">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">08</div>
+                <div class="section-title">
+                    <h2>การสร้าง Loyalty และให้คนกลับมาซื้อซ้ำ</h2>
+                    <p>เพิ่ม Repeat Purchase เพื่อสร้างรายได้ที่มั่นคง</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>✅ Follow Shop Campaign</h3>
+                <p>ใช้โปรโมชัน "กด Follow Shop รับส่วนลด 5%" เพิ่ม Follower บน Shop ซึ่งจะทำให้โปรโมชันในอนาคตเข้าถึงพวกเขาได้ง่ายขึ้น</p>
+            </div>
+
+            <div class="card">
+                <h3>🎁 Voucher สำหรับลูกค้าเก่า</h3>
+                <p>ส่ง Voucher ผ่าน TikTok Shop ให้คนที่เคยซื้อ</p>
+                <div class="pricing-example">
+                    <p style="color: var(--accent); font-weight: 600;">ตัวอย่าง:</p>
+                    <p>"ยินดีต้อนรับกลับ รับส่วนลด 50 บาทสำหรับการสั่งซื้อครั้งต่อไป"</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Flash Deal เฉพาะ Follower</h3>
+                <p>ประกาศ Deal พิเศษที่ "เฉพาะคน Follow Shop เท่านั้น" - ทำให้คน Follow มากขึ้นและรู้สึก Exclusive</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: Metrics -->
+    <section id="metrics">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">09</div>
+                <div class="section-title">
+                    <h2>การวิเคราะห์ข้อมูลและปรับกลยุทธ์</h2>
+                    <p>ดูตัวเลขเพื่อนำไปปรับปรุงการขาย</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📊 Metrics ที่ต้องดูทุกสัปดาห์</h3>
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>ความหมาย</th>
+                            <th>เป้าหมาย</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>CTR</strong></td>
+                            <td>คนที่กดดูสินค้าหลังเห็นคลิป</td>
+                            <td>> 2%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CVR</strong></td>
+                            <td>คนที่ซื้อจากคนที่เข้า Shop</td>
+                            <td>> 3%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AOV</strong></td>
+                            <td>ยอดเฉลี่ยต่อออเดอร์</td>
+                            <td>เพิ่มขึ้นทุกเดือน</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ROAS</strong></td>
+                            <td>รายได้ต่อทุก 1 บาทที่ยิงโฆษณา</td>
+                            <td>> 3x</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Watch Rate</strong></td>
+                            <td>% คนที่ดูคลิปจนจบ</td>
+                            <td>> 25%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>🧪 การทำ A/B Testing</h3>
+                <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                    <li style="margin-bottom: 0.8rem;">ทดสอบ Hook ที่ต่างกัน 2-3 แบบในสัปดาห์เดียวกัน</li>
+                    <li style="margin-bottom: 0.8rem;">ดูว่า Hook ไหน Watch Rate สูงกว่า แล้วเอาแบบนั้นไปทำต่อ</li>
+                    <li style="margin-bottom: 0.8rem;">อย่าเปลี่ยนหลายอย่างพร้อมกัน ไม่งั้นไม่รู้ว่าอะไรที่ทำให้ผลต่างกัน</li>
+                </ul>
+                <div class="learn-more">
+                    <h5>📚 เรียนรู้เพิ่มเติม</h5>
+                    <a href="https://seller-th.tiktok.com/university/home" target="_blank" class="external-link">🔗 TikTok Shop Academy - วิเคราะห์ยอดขายและประสิทธิภาพ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 10: Logistics -->
+    <section id="logistics">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">10</div>
+                <div class="section-title">
+                    <h2>การจัดการ Logistics และ Customer Service</h2>
+                    <p>บริการที่ดีสร้างลูกค้าซ้ำและรีวิวที่ดี</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🚚 ส่งของเร็ว (24-48 ชั่วโมง)</h3>
+                <p>TikTok Shop ให้คะแนนร้านค้าจากความเร็วในการส่ง ควรส่งภายใน 24-48 ชั่วโมงหลังได้รับออเดอร์ Rating ดีช่วยให้สินค้าติด Top Search มากขึ้น</p>
+            </div>
+
+            <div class="card">
+                <h3>📦 แพ็กของให้สวยและแข็งแรง</h3>
+                <p>Unboxing Experience ดี = โอกาสที่ลูกค้าจะถ่ายคลิปรีวิวสูงขึ้น ใส่ Thank You Card เล็กน้อยเป็นสิ่งที่ทำได้ง่ายและสร้างความประทับใจ</p>
+            </div>
+
+            <div class="card">
+                <h3>💬 ตอบ DM และ Comment เร็ว</h3>
+                <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                    <li style="margin-bottom: 0.8rem;">ตั้งเป้าตอบภายใน 1 ชั่วโมง</li>
+                    <li style="margin-bottom: 0.8rem;">ในชั่วโมง Prime Time (18.00-22.00 น.) ความเร็วในการตอบมีผลต่อ Conversion โดยตรง</li>
+                    <li style="margin-bottom: 0.8rem;">คนถามแล้วรอนาน = ซื้อจากร้านอื่น</li>
+                </ul>
+                <div class="learn-more">
+                    <h5>📚 เรียนรู้เพิ่มเติม</h5>
+                    <a href="https://seller-th.tiktok.com/university/home" target="_blank" class="external-link">🔗 TikTok Shop Academy - บริการลูกค้าและการจัดส่ง</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>🎯 สรุปสำคัญ</h3>
+            <p style="margin-bottom: 1rem; color: var(--text);">
+                เทคนิกการขายบน TikTok Shop นั้นประกอบไปด้วย:
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 2rem 0; text-align: left; color: var(--text-muted);">
+                <div>✅ Live Commerce ที่เหมาะสม</div>
+                <div>✅ Short-form Video ที่ Hook ดี</div>
+                <div>✅ Pricing Strategy ที่ฉลาด</div>
+                <div>✅ Social Proof ที่ชัด</div>
+                <div>✅ Creator Partnership</div>
+                <div>✅ TikTok Ads ที่เป้าหมายชัด</div>
+                <div>✅ Storefront ที่มีคุณภาพ</div>
+                <div>✅ Loyalty Program</div>
+                <div>✅ Data Analysis</div>
+                <div>✅ Service Excellence</div>
+            </div>
+            <p style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255, 0, 80, 0.2);">
+                สำหรับเริ่มต้น ให้เลือกจากส่วนที่เหมาะสมกับความต้องการ และปรับปรุงทีละขั้น จำไว้ว่า <strong style="color: var(--accent);">ทดสอบ วัด ปรับปรุง</strong> คือกุญแจสำคัญของความสำเร็จบน TikTok Shop
+            </p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
